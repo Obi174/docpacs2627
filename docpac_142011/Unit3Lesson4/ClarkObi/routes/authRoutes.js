@@ -19,15 +19,23 @@ routesAuthenication.post('/register',(req,res)=>{
     userModel.createUser(username,email,password)
     res.redirect('/login')});
 routesAuthenication.get('/login',(req,res)=>{
-     res.redirect('/account')});
+     res.render('login.ejs')});
 routesAuthenication.post('/login',(req,res)=>{
     const name=req.body.username
     const userpassword=req.body.password
     const user=userModel.findUserByUsername(name)
+    if(!name||!userpassword){return res.status(400).render('error',{errorMessage:"No username/password submitted"})};
     if(!user){return res.status(400).render('error',{errorMessage:"user doesn't exist"})};
-    if(userpassword!=password){return res.status(400).render('error',{errorMessage:"Invalid password"})};
+    if(userpassword!==user.password){return res.status(400).render('error',{errorMessage:"Invalid password"})};
     req.session.userId=user.id;
     res.redirect('/account')});
-routesAuthenication.post('/logout',(req,res)=>{});
-routesAuthenication.get('/account',(req,res)=>{});
+routesAuthenication.post('/logout',(req,res)=>{
+    req.session.userId=null;
+    req.session.save((error)=>{res.redirect('/login')});
+});
+routesAuthenication.get('/account',(req,res)=>{
+    if(!req.session.userId){res.redirect('/login')};
+    const user=userModel.findUserById(req.session.userId)
+    if(!user){return res.redirect('/login')};
+    res.render('/account',{user:user})});
 module.exports=routesAuthenication;

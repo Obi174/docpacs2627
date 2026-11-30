@@ -8,6 +8,5 @@ function requestLogger(req,res,next) {
     console.log(time,method,res.statusCode)
     }) 
 
-    next()
-}
+    next()};
 module.exports=requestLogger
