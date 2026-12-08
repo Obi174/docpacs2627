@@ -1,6 +1,7 @@
-const dotenv=require("dotenv")
-const http=require('http')
-const express =require('express')
+const http=require("http")
+const express=require("express")
+const sessions=require("express-session");
+const socket=require("socket.io")
 const app=express();
-const greeter=http.createsever(app);
-greeter.listen(PORT)
+const server=http.createServer(app);
+const socketServer=(server,socket)
