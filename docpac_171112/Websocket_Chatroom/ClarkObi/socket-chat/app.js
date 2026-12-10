@@ -1,5 +1,6 @@
 require("dotenv").config();
-const PORT= process.env.PORT
+const PORT=process.env.PORT
+const SECRET=process.env.SECRET
 const http=require("http");
 const express=require("express");
 const sessions=require("express-session");
@@ -8,5 +9,5 @@ const app=express();
 const server=http.createServer(app);
 const socketServer=new socket.Server(server);
 server.listen(PORT);
-app.use(sessions);
+app.use(sessions({secret:SECRET,resave:sessions,saveUninitialized:sessions}));
 app.get();
