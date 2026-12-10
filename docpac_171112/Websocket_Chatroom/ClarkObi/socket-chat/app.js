@@ -9,5 +9,6 @@ const app=express();
 const server=http.createServer(app);
 const socketServer=new socket.Server(server);
 server.listen(PORT);
-app.use(sessions({secret:SECRET,resave:sessions,saveUninitialized:sessions}));
+app.use(sessions({secret:SECRET,resave:false,saveUninitialized:false}));
+
 app.get();
