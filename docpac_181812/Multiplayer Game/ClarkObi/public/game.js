@@ -1,12 +1,10 @@
-player1=placeholder
-player2=placeholder
 player1guess=placeholder
 player2guess=placeholder
-coinvalue=placeholder
-if (coinvalue<=49.9) {
+coinvalue=Math.floor(Math.random()*100)
+if (coinvalue<=49) {
 //heads
-}if (49.9<coinvalue||coinvalue<=99.8) {
+}if (49<coinvalue&&coinvalue<=98) {
 //tails
-} if (coinvalue>99.8) {
+} if (coinvalue==99||coinvalue==0) {
 //middle
 }
