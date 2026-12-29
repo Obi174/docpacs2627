@@ -1,0 +1,18 @@
+<%-include('partials/header')%>
+<h1>Account</h1>
+<dl>
+    <dt>Username</dt>
+    <dd><%= user.username %></dd>
+    <dt>Email</dt>
+    <dd><%= user.email %></dd>
+    <% if (user.display_name) { %>
+        <dt>Display name</dt>
+        <dd><%= user.display_name %></dd>
+    <% } %>
+    <dt>Member since</dt>
+    <dd><%= user.created_at %></dd>
+</dl>
+<form action="/logout" method="POST">
+    <button type="submit">Log out</button>
+</form>
+<%-include('partials/footer')%>

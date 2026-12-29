@@ -1,19 +1,30 @@
 const db = require('../models/database');
-const sqlite=require('better-sqlite3');
 function findUserById(id) {
-    const sql=`SELECT*FROM users WHERE id=?`;
-    const result=db.prepare(sql).get(id);
-    return result};
+    return db.prepare('SELECT * FROM users WHERE id = ?').get(id);
+}
 function findUserByEmail(email) {
-    const sql=`SELECT*FROM users WHERE email=?`;
-    const result=db.prepare(sql).get(email);
-    return result};
+    return db.prepare('SELECT * FROM users WHERE email = ?').get(email);
+}
 function findUserByUsername(username) {
-    const sql=`SELECT*FROM users WHERE username=?`;
-    const result=db.prepare(sql).get(username);
-    return result};
-function createUser(username,email){
-    const sql=`INSERT INTO users (username,email,password) VALUES (?,?)`
-    const result=db.prepare(sql).run(username,email,password);
-    return result};
-module.exports={findUserById,findUserByEmail,findUserByUsername,createUser} 
+    return db.prepare('SELECT * FROM users WHERE username = ?').get(username);
+}
+function findUserByIdentifier(identifier) {
+    return db.prepare(
+        'SELECT * FROM users WHERE username = ? OR email = ?'
+    ).get(identifier, identifier);
+}
+function createUser(username, email, password, displayName) {
+    const result = db.prepare(`
+        INSERT INTO users (username, email, password, display_name)
+        VALUES (?, ?, ?, ?)
+    `).run(username, email, password, displayName || null);
+
+    return findUserById(result.lastInsertRowid);
+}
+module.exports={
+    findUserById,
+    findUserByEmail,
+    findUserByUsername,
+    findUserByIdentifier,
+    createUser
+};

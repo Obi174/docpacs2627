@@ -1,8 +1,16 @@
 <%-include('partials/header')%>
-<form action="">
-<input type="text">Username:</input>
-<input type="text">password</input>
-<button type="submit">Submit</button>
+<h1>Log in</h1>
+<% if (errorMessage) { %>
+    <p role="alert"><%= errorMessage %></p>
+<% } %>
+<form action="/login" method="POST">
+    <label for="username">Username or email:</label>
+    <input type="text" id="username" name="username" required>
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required>
+
+    <button type="submit">Log in</button>
 </form>
-<a href="/register">Make an account</a>
+<a href="/register">Create an account</a>
 <%-include('partials/footer')%>

@@ -1,15 +1,9 @@
-const sql=require('better-sqlite3');
-const db = new sql('C:/Users/obi.clark/Documents/GitHub/docpacs2627/docpac_131311/Unit3Lesson3/ClarkObi/data/app.db');
+const db = require('../models/database');
 const dotenv = require('dotenv');
 dotenv.config();
 const es=require('express-session');
 const sqlitestore=require('better-sqlite3-session-store')(es);
-const secret=process.env.SESSION_SECRET
-//const sessionStore=new sqlitestore({
-//    driver: sql,
-//    path: 'C:/Users/obi.clark/Documents/GitHub/docpacs2627/docpac_131311/Unit3Lesson3/ClarkObi/data/app.db',
-//    ttl:86400000
-//});
+const secret=process.env.SESSION_SECRET || 'development-only-session-secret';
 const sessionMiddleware=es({
     store: new sqlitestore({client:db}),
     secret:secret,

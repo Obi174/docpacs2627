@@ -1,8 +1,21 @@
 <!DOCTYPE html>
 <html>
     <head>
-        <meta>
-        <title>Express</title>
-        <link rel="stylesheet" href="css/style.css">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><%= typeof title !== 'undefined' ? title : 'Express' %></title>
+        <link rel="stylesheet" href="/css/style.css">
     </head>
     <body>
+        <nav>
+            <a href="/">Home</a>
+            <% if (isAuthenticated) { %>
+                <a href="/account">Account</a>
+                <form action="/logout" method="POST" style="display:inline">
+                    <button type="submit">Log out</button>
+                </form>
+            <% } else { %>
+                <a href="/register">Register</a>
+                <a href="/login">Log in</a>
+            <% } %>
+        </nav>
